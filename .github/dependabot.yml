@@ -4,3 +4,23 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+    groups:
+      # Pool every npm version bump into a single weekly PR
+      npm-dependencies:
+        applies-to: version-updates
+        patterns:
+          - "*"
+      # Pool security fixes into a single PR as well
+      npm-security:
+        applies-to: security-updates
+        patterns:
+          - "*"
+
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    groups:
+      github-actions:
+        patterns:
+          - "*"
