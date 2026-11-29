@@ -1,12 +1,8 @@
 name: Auto Tag on Dependency Updates
 
+# Triggered by dependabot-auto-merge.yml after a Dependabot PR merges,
+# or manually from the Actions tab.
 on:
-  push:
-    branches:
-      - master
-    paths:
-      - "package.json"
-      - "pnpm-lock.yaml"
   workflow_dispatch:
 
 concurrency:
