@@ -95,6 +95,10 @@ const services = [
         name: "Paperless-ngx",
         link: "https://docs.paperless-ngx.com/",
     },
+    {
+        name: "Proxmox Backup Server",
+        link: "https://proxmox.com/en/products/proxmox-backup-server/overview",
+    },
 ];
 ---
 
@@ -132,13 +136,15 @@ const services = [
                     are mounted directly to a Proxmox VM disk
                 </p>
                 <p class="homelab-description">
-                    Backups happen every night to an offsite server which runs
-                    Proxmox Backup Server connected via Tailscale controlled
-                    with my Headscale control plane
+                    I use a split backup strategy every 2 hours a backup goes to
+                    a machine offsite that I own. To ensure that I am not soely
+                    responsible for backup hardware/uptime I also use a Proxmox
+                    Backup Server VM on the host to backup to a remote S3 store
+                    every Friday.
                 </p>
                 <small>
-                    Offsite server location is at my Grandfather's house in my
-                    old room
+                    Offsite server location I own is at my Grandfather's house
+                    in my old room
                 </small>
                 <p class="homelab-description">
                     Their is an issue such that if Headscale is not up and
