@@ -10,6 +10,12 @@ import PostHog from "../components/posthog.astro";
         <link rel="icon" href="/favicon.ico" />
         <meta name="generator" content={Astro.generator} />
         <title>Tommy Hall's Website</title>
+        <link
+            rel="alternate"
+            type="application/rss+xml"
+            title="TeejMcSteez.tech"
+            href={new URL("rss.xml", Astro.site)}
+        />
         {import.meta.env.PROD && <PostHog />}
     </head>
     <body>

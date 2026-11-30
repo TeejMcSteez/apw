@@ -1,5 +1,7 @@
 ---
 import Layout from "../../layouts/Layout.astro";
+import { getProject } from "../../data/projects.js";
+const project = getProject("homelab");
 const services = [
     {
         name: "Home Assistant",
@@ -99,7 +101,7 @@ const services = [
 <Layout>
     <div class="homelab-container">
         <div id="homelab">
-            <h1 class="homelab-title">Personal Homelab</h1>
+            <h1 class="homelab-title">{project.title}</h1>
 
             <div class="homelab-section">
                 <h2 class="homelab-subtitle">Services</h2>

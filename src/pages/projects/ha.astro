@@ -1,13 +1,13 @@
 ---
 import Layout from "../../layouts/Layout.astro";
+import { getProject } from "../../data/projects.js";
+const project = getProject("ha");
 ---
 
 <Layout>
     <div class="ha-container">
         <div class="ha-content">
-            <h1 class="ha-title">
-                Home Assistant WebRTC Ring Component Hotfix
-            </h1>
+            <h1 class="ha-title">{project.title}</h1>
 
             <div class="ha-section">
                 <p class="ha-description">
