@@ -1,5 +1,7 @@
 ---
 import Layout from "../../layouts/Layout.astro";
+import { getProject } from "../../data/projects.js";
+const project = getProject("monitor");
 import example_yaml from "../../assets/services.yml?raw";
 import { Image } from "astro:assets";
 import Fullscreen from "../../components/ui/Fullscreen.astro";
@@ -26,7 +28,7 @@ const images = metadata.map((data) => {
 <Layout>
     <div class="goup-container">
         <div id="goup">
-            <h1 class="goup-title">GoUp</h1>
+            <h1 class="goup-title">{project.title}</h1>
 
             <div class="goup-section">
                 <p class="goup-ptag">

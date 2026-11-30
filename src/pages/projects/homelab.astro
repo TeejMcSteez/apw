@@ -1,5 +1,7 @@
 ---
 import Layout from "../../layouts/Layout.astro";
+import { getProject } from "../../data/projects.js";
+const project = getProject("homelab");
 const services = [
     {
         name: "Home Assistant",
@@ -93,13 +95,17 @@ const services = [
         name: "Paperless-ngx",
         link: "https://docs.paperless-ngx.com/",
     },
+    {
+        name: "Proxmox Backup Server",
+        link: "https://proxmox.com/en/products/proxmox-backup-server/overview",
+    },
 ];
 ---
 
 <Layout>
     <div class="homelab-container">
         <div id="homelab">
-            <h1 class="homelab-title">Personal Homelab</h1>
+            <h1 class="homelab-title">{project.title}</h1>
 
             <div class="homelab-section">
                 <h2 class="homelab-subtitle">Services</h2>
@@ -130,13 +136,15 @@ const services = [
                     are mounted directly to a Proxmox VM disk
                 </p>
                 <p class="homelab-description">
-                    Backups happen every night to an offsite server which runs
-                    Proxmox Backup Server connected via Tailscale controlled
-                    with my Headscale control plane
+                    I use a split backup strategy every 2 hours a backup goes to
+                    a machine offsite that I own. To ensure that I am not soely
+                    responsible for backup hardware/uptime I also use a Proxmox
+                    Backup Server VM on the host to backup to a remote S3 store
+                    every Friday.
                 </p>
                 <small>
-                    Offsite server location is at my Grandfather's house in my
-                    old room
+                    Offsite server location I own is at my Grandfather's house
+                    in my old room
                 </small>
                 <p class="homelab-description">
                     Their is an issue such that if Headscale is not up and

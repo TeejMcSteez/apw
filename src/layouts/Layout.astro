@@ -10,6 +10,12 @@ import PostHog from "../components/posthog.astro";
         <link rel="icon" href="/favicon.ico" />
         <meta name="generator" content={Astro.generator} />
         <title>Tommy Hall's Website</title>
+        <link
+            rel="alternate"
+            type="application/rss+xml"
+            title="TeejMcSteez.tech"
+            href={new URL("rss.xml", Astro.site)}
+        />
         {import.meta.env.PROD && <PostHog />}
     </head>
     <body>
@@ -36,7 +42,7 @@ import PostHog from "../components/posthog.astro";
     @media (prefers-color-scheme: dark) {
         :root {
             --button-group-background-color-light: #71717a;
-            --button-group-background-color-dark: #18181b;
+            --button-group-background-color-dark: oklch(14.1% 0.005 285.823);
             --hero-block-background-color: #3a3840;
         }
         html,
@@ -44,7 +50,7 @@ import PostHog from "../components/posthog.astro";
             margin: 0;
             width: 100%;
             height: 100%;
-            background-color: #292524; /* Stone 800 */
+            background-color: oklch(21% 0.006 285.885); /* Stone 800 */
             color: white;
         }
     }
