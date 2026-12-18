@@ -99,6 +99,10 @@ const services = [
         name: "Proxmox Backup Server",
         link: "https://proxmox.com/en/products/proxmox-backup-server/overview",
     },
+    {
+        name: "Vaultwarden",
+        link: "https://github.com/dani-garcia/vaultwarden",
+    },
 ];
 ---
 
@@ -140,16 +144,19 @@ const services = [
                     a machine offsite that I own. To ensure that I am not soely
                     responsible for backup hardware/uptime I also use a Proxmox
                     Backup Server VM on the host to backup to a remote S3 store
-                    every Friday.
+                    every Friday. The S3 store at around 1.4TB is around ~$20 a
+                    month.
                 </p>
                 <small>
                     Offsite server location I own is at my Grandfather's house
                     in my old room
                 </small>
                 <p class="homelab-description">
-                    Their is an issue such that if Headscale is not up and
+                    There is an issue such that if Headscale is not up and
                     running I cannot access the server but for security reasons
-                    I am okay with this
+                    I am okay with this. I plan on implementing a fallback
+                    either using Unifi teleport for admin access or a Wireguard
+                    tunnel.
                 </p>
 
                 <h2 class="homelab-subtitle homelab-subtitle-center">
