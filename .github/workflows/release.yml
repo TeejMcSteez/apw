@@ -31,10 +31,17 @@ jobs:
         uses: actions/setup-node@v7
         with:
           node-version: "22"
-          cache: "pnpm"
+          # setup-node's pnpm cache requires a lockfile; skip caching when absent
+          cache: ${{ hashFiles('pnpm-lock.yaml') != '' && 'pnpm' || '' }}
 
       - name: Install dependencies
-        run: pnpm install --frozen-lockfile
+        run: |
+          if [ -f pnpm-lock.yaml ]; then
+            pnpm install --frozen-lockfile
+          else
+            echo "No pnpm-lock.yaml found; installing without a lockfile."
+            pnpm install --no-frozen-lockfile
+          fi
 
       - name: Build project
         run: pnpm run build
