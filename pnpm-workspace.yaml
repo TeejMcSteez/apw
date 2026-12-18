@@ -2,9 +2,6 @@ allowBuilds:
   core-js: false
   esbuild: true
   sharp: true
-onlyBuiltDependencies:
-  - esbuild
-  - sharp
 minimumReleaseAge: 2880
 minimumReleaseAgeExclude:
   - '@astrojs/internal-helpers@0.13.0'
@@ -12,3 +9,9 @@ minimumReleaseAgeExclude:
   - '@astrojs/prism@4.1.0'
   - '@astrojs/telemetry@3.4.0'
   - astro@7.4.0
+permissions:
+  posthog-js:
+    skills: true
+skills:
+  dirs:
+    - .claude/skills
