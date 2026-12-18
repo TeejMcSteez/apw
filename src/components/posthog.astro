@@ -25,7 +25,13 @@
     } else {
         posthog.init(apiKey, {
             api_host: apiHost,
-            defaults: '2026-01-30',
+            defaults: '2026-08-30',
+            // No cookies, localStorage, or sessionStorage; identity is hashed server-side.
+            // Requires cookieless mode to be enabled in the PostHog project settings.
+            cookieless_mode: 'always',
+            capture_performance: {
+                web_vitals: true,
+            },
             capture_exceptions: {
                 capture_unhandled_errors: true,
                 capture_unhandled_rejections: true,
