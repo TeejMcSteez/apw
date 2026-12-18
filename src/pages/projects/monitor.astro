@@ -1,6 +1,7 @@
 ---
 import Layout from "../../layouts/Layout.astro";
 import { getProject } from "../../data/projects.js";
+import ProjectTracking from "../../components/ProjectTracking.astro";
 const project = getProject("monitor");
 import example_yaml from "../../assets/services.yml?raw";
 import { Image } from "astro:assets";
@@ -114,6 +115,7 @@ const images = metadata.map((data) => {
         </div>
     </div>
     <Fullscreen />
+    <ProjectTracking slug={project.slug} />
 </Layout>
 
 <script>

@@ -1,0 +1,36 @@
+---
+/**
+ * Delegated PostHog click tracking for project pages.
+ * Include once per project page with the project's slug from src/data/projects.js.
+ */
+interface Props {
+    slug: string;
+}
+const { slug } = Astro.props;
+---
+
+<script is:inline define:vars={{ slug }}>
+    document.addEventListener("click", (e) => {
+        const link = e.target?.closest?.("a[href]");
+        if (!link) return;
+
+        const url = new URL(link.href, window.location.href);
+
+        if (link.dataset.service) {
+            window.posthog?.capture("homelab_service_link_clicked", {
+                project: slug,
+                service: link.dataset.service,
+            });
+        } else if (
+            url.hostname === "github.com" &&
+            url.pathname.toLowerCase().startsWith("/teejmcsteez/")
+        ) {
+            window.posthog?.capture("project_repo_clicked", {
+                project: slug,
+                repo: url.pathname.split("/")[2],
+            });
+        } else if (url.origin === window.location.origin && url.pathname === "/") {
+            window.posthog?.capture("project_back_clicked", { project: slug });
+        }
+    });
+</script>

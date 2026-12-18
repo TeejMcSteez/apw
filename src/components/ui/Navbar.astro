@@ -41,6 +41,10 @@
     } else {
         document.getElementById("services-link").style.display = "flex";
     }
+
+    document.getElementById("services-link")?.addEventListener("click", () => {
+        window.posthog?.capture("services_nav_clicked");
+    });
 </script>
 
 <style>

@@ -3,8 +3,6 @@ import Layout from "../layouts/Layout.astro";
 import Navbar from "../components/ui/Navbar.astro";
 ---
 
-<!-- TODO: Add Posthog analytics to events -->
-
 <script type="module" lang="ts">
     const btn = document.getElementById("scroll-top");
 
@@ -13,7 +11,37 @@ import Navbar from "../components/ui/Navbar.astro";
             top: 0,
             behavior: "smooth",
         });
+        window.posthog?.capture("scroll_top_clicked");
     });
+
+    document.getElementById("services-cta")?.addEventListener("click", () => {
+        window.posthog?.capture("services_contact_clicked");
+    });
+
+    document.querySelectorAll("[data-portfolio]").forEach((item) => {
+        const portfolio = item.dataset.portfolio;
+        item.querySelector(".portfolio-link")?.addEventListener("click", () => {
+            window.posthog?.capture("portfolio_link_clicked", { portfolio });
+        });
+    });
+
+    // Fire once per portfolio preview when at least half of it is on screen
+    const previewObserver = new IntersectionObserver(
+        (entries) => {
+            for (const entry of entries) {
+                if (!entry.isIntersecting) continue;
+                const portfolio = entry.target.closest("[data-portfolio]")?.dataset.portfolio;
+                if (portfolio) {
+                    window.posthog?.capture("portfolio_preview_viewed", { portfolio });
+                }
+                previewObserver.unobserve(entry.target);
+            }
+        },
+        { threshold: 0.5 },
+    );
+    document
+        .querySelectorAll("[data-portfolio] .iframe-wrapper")
+        .forEach((el) => previewObserver.observe(el));
 </script>
 
 <Layout>
@@ -25,12 +53,12 @@ import Navbar from "../components/ui/Navbar.astro";
             businesses, and I stick around after launch. Hosting, maintenance,
             and updates are all handled, so your site keeps working while you
             focus on your business. Let's{" "}
-            <a href="mailto:contact@teejmcsteez.tech">talk about your site</a>.
+            <a id="services-cta" href="mailto:contact@teejmcsteez.tech">talk about your site</a>.
         </p>
     </div>
 
     <h1 id="portfolio-header">Portfolio</h1>
-    <div class="portfolio-item">
+    <div class="portfolio-item" data-portfolio="salon">
         <h2>Salon Website</h2>
         <p>
             The client was tired of constantly answering messages about their
@@ -52,7 +80,7 @@ import Navbar from "../components/ui/Navbar.astro";
             View Here
         </a>
     </div>
-    <div class="portfolio-item">
+    <div class="portfolio-item" data-portfolio="home_improvement">
         <h2>Home Improvement Website</h2>
         <p>
             The client wanted a website to show their portfolio to customers and

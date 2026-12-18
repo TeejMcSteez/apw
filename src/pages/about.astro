@@ -42,6 +42,12 @@ import Footer from "../components/ui/Footer.astro";
     </div>
 </Layout>
 
+<script is:inline>
+    document.getElementById("gh-stars")?.addEventListener("click", () => {
+        window.posthog?.capture("github_stars_clicked");
+    });
+</script>
+
 <style>
     .container {
         display: flex;

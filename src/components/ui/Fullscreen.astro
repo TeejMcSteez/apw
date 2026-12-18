@@ -32,6 +32,10 @@
         viewerImg.alt = source.alt;
         viewer.hidden = false;
         document.body.style.overflow = "hidden";
+        window.posthog?.capture(
+            "image_fullscreen_opened",
+            source.alt ? { image_alt: source.alt } : {},
+        );
     }
 
     function close() {

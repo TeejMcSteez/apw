@@ -1,6 +1,7 @@
 ---
 import Layout from "../../layouts/Layout.astro";
 import { getProject } from "../../data/projects.js";
+import ProjectTracking from "../../components/ProjectTracking.astro";
 const project = getProject("model");
 ---
 
@@ -99,6 +100,7 @@ const project = getProject("model");
         </div>
         <a id="back" href="/">Back</a>
     </div>
+    <ProjectTracking slug={project.slug} />
 </Layout>
 
 <style>
