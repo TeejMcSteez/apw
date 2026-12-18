@@ -39,5 +39,12 @@
             },
         });
         window.posthog = posthog;
+
+        // hrc = home render count, set by index.astro. Cookieless mode keeps super
+        // properties in memory only, so this is re-registered on every page load.
+        const hrc = document.cookie.match(/(?:^|;\s*)hrc=(\d+)/)?.[1];
+        if (hrc) {
+            posthog.register({ home_visit_count: Number.parseInt(hrc, 10) });
+        }
     }
 </script>

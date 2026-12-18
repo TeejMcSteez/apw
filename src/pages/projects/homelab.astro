@@ -1,6 +1,7 @@
 ---
 import Layout from "../../layouts/Layout.astro";
 import { getProject } from "../../data/projects.js";
+import ProjectTracking from "../../components/ProjectTracking.astro";
 const project = getProject("homelab");
 const services = [
     {
@@ -122,6 +123,7 @@ const services = [
                                     class="homelab-link"
                                     target="_blank"
                                     href={service.link}
+                                    data-service={service.name}
                                 >
                                     {service.name}
                                 </a>
@@ -311,6 +313,7 @@ const services = [
             </div>
         </div>
     </div>
+    <ProjectTracking slug={project.slug} />
 </Layout>
 
 <style>
